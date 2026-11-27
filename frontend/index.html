@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Interview Copilot – Smart Mock Interview & Hiring Platform</title>
+  <meta name="description" content="Practice smarter. Hire faster. Next-generation AI-powered mock interview and hiring platform with real-time WebRTC, coding sandbox, and speech analysis.">
+  
+  <!-- Bootstrap 5 CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Custom Stylesheets -->
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/auth.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar navbar-expand-lg glass-nav py-3 sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="/index.html">
+        <div class="auth-brand-icon" style="width:36px;height:36px;font-size:1.1rem;">
+          <i class="fa-solid fa-brain"></i>
+        </div>
+        <span class="fw-bold fs-4 text-white">AI Interview <span class="gradient-text">Copilot</span></span>
+      </a>
+
+      <button class="navbar-toggler border-0 text-white" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+        <i class="fa-solid fa-bars fs-4"></i>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navContent">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+          <li class="nav-item"><a class="nav-link text-light" href="#features">Features</a></li>
+          <li class="nav-item"><a class="nav-link text-light" href="#roles">Platform Roles</a></li>
+          <li class="nav-item"><a class="nav-link text-light" href="#interactive">Live Tools</a></li>
+          <li class="nav-item"><a class="nav-link text-light" href="#security">Enterprise</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2 mt-3 mt-lg-0" id="nav-auth-buttons">
+          <a href="/pages/login.html" class="btn btn-copilot-secondary">Sign In</a>
+          <a href="/pages/register.html" class="btn btn-copilot-primary">Get Started Free</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="py-5 position-relative overflow-hidden">
+    <div class="container py-lg-5">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
+          <div class="d-inline-flex align-items-center gap-2 badge-glass-cyan mb-3">
+            <span class="live-pulse"></span>
+            <span>AI-Driven Candidate & Hiring Suite 2.0</span>
+          </div>
+          <h1 class="display-3 fw-extrabold text-white mb-3" style="line-height:1.15;">
+            Practice Smarter.<br>
+            <span class="gradient-text">Hire Faster.</span>
+          </h1>
+          <p class="lead text-muted mb-4 fs-5" style="max-width: 580px;">
+            AI-powered mock interviews with real-time speech-to-text analysis, ATS resume scanner, peer-to-peer WebRTC video rooms, and multi-language coding challenges.
+          </p>
+          <div class="d-flex flex-wrap gap-3 mb-5">
+            <a href="/pages/register.html" class="btn btn-copilot-primary btn-lg px-4 py-3">
+              <i class="fa-solid fa-rocket me-2"></i> Start Mock Interview
+            </a>
+            <a href="/pages/login.html" class="btn btn-copilot-secondary btn-lg px-4 py-3">
+              <i class="fa-solid fa-building-user me-2"></i> Recruiter Portal
+            </a>
+          </div>
+
+          <!-- Quick Metrics Banner -->
+          <div class="row g-3 pt-3 border-top border-secondary border-opacity-25">
+            <div class="col-4">
+              <div class="fw-bold fs-3 text-white">99.4%</div>
+              <small class="text-muted">Speech Precision</small>
+            </div>
+            <div class="col-4">
+              <div class="fw-bold fs-3 text-cyan" style="color:#38bdf8;">10 min</div>
+              <small class="text-muted">Secure OTP Expiry</small>
+            </div>
+            <div class="col-4">
+              <div class="fw-bold fs-3 text-purple" style="color:#c084fc;">4 Roles</div>
+              <small class="text-muted">Multi-Tenant Portals</small>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Graphic / UI Mockup Card -->
+        <div class="col-lg-5">
+          <div class="glass-card p-4 position-relative">
+            <div class="d-flex justify-content-between align-items-center mb-3 pb-3 border-bottom border-secondary border-opacity-25">
+              <div class="d-flex align-items-center gap-2">
+                <span class="badge badge-glass-success"><i class="fa-solid fa-circle-dot me-1"></i> Live Session</span>
+                <span class="text-muted small">Full Stack Mock</span>
+              </div>
+              <span class="badge badge-glass-purple font-monospace">08:42</span>
+            </div>
+
+            <!-- Simulated Question Card -->
+            <div class="p-3 mb-3 rounded" style="background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06);">
+              <div class="small text-info fw-semibold mb-1">Q2: System Architecture</div>
+              <p class="text-white small mb-0">"Explain how the Event Loop works in Node.js and how microtasks differ from macrotasks."</p>
+            </div>
+
+            <!-- Speech & Metrics Indicator -->
+            <div class="p-3 mb-3 rounded glass-card" style="background:rgba(37,99,235,0.08);">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <div class="d-flex align-items-center gap-2">
+                  <i class="fa-solid fa-microphone text-info"></i>
+                  <span class="small text-white fw-semibold">Live Speech Recognition</span>
+                </div>
+                <div class="audio-waves-container">
+                  <span class="wave-bar"></span>
+                  <span class="wave-bar"></span>
+                  <span class="wave-bar"></span>
+                  <span class="wave-bar"></span>
+                  <span class="wave-bar"></span>
+                </div>
+              </div>
+              <small class="text-muted d-block fst-italic">"...microtasks like Promise callbacks execute before the next macrotask phase in the libuv event loop..."</small>
+            </div>
+
+            <!-- AI Live Evaluation Badges -->
+            <div class="row g-2 text-center">
+              <div class="col-4">
+                <div class="p-2 rounded bg-dark border border-secondary border-opacity-25">
+                  <small class="text-muted d-block">Tech Score</small>
+                  <strong class="text-success fs-6">92%</strong>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="p-2 rounded bg-dark border border-secondary border-opacity-25">
+                  <small class="text-muted d-block">Speaking Pace</small>
+                  <strong class="text-info fs-6">142 WPM</strong>
+                </div>
+              </div>
+              <div class="col-4">
+                <div class="p-2 rounded bg-dark border border-secondary border-opacity-25">
+                  <small class="text-muted d-block">Confidence</small>
+                  <strong class="text-warning fs-6">88%</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platform Roles Section -->
+  <section class="py-5" id="roles">
+    <div class="container py-4">
+      <div class="text-center max-w-700 mx-auto mb-5">
+        <span class="badge badge-glass-purple mb-2">4 Tailored Portals</span>
+        <h2 class="display-5 fw-bold text-white">Engineered For The Whole Hiring Ecosystem</h2>
+        <p class="text-muted">Separate secure dashboards with dedicated workflows, analytics, and permissions.</p>
+      </div>
+
+      <div class="row g-4">
+        <!-- Candidate Card -->
+        <div class="col-md-6 col-lg-3">
+          <div class="glass-card p-4 h-100 d-flex flex-direction-column">
+            <div class="kpi-icon-wrapper kpi-icon-blue">
+              <i class="fa-solid fa-user-graduate"></i>
+            </div>
+            <h4 class="text-white fs-5 mb-2">Candidate Portal</h4>
+            <p class="text-muted small mb-3">AI Resume Scanner, instant ATS scoring, voice mock interviews with live transcription, and coding challenges.</p>
+            <ul class="list-unstyled small text-light mb-4 flex-grow-1">
+              <li class="mb-2"><i class="fa-solid fa-check text-cyan me-2"></i> Voice Speech-to-Text</li>
+              <li class="mb-2"><i class="fa-solid fa-check text-cyan me-2"></i> ATS Resume Score</li>
+              <li class="mb-2"><i class="fa-solid fa-check text-cyan me-2"></i> Coding Sandbox</li>
+              <li class="mb-2"><i class="fa-solid fa-check text-cyan me-2"></i> Performance Reports</li>
+            </ul>
+            <a href="/pages/register.html" class="btn btn-sm btn-copilot-secondary w-100">Practice as Candidate</a>
+          </div>
+        </div>
+
+        <!-- Recruiter Card -->
+        <div class="col-md-6 col-lg-3">
+          <div class="glass-card p-4 h-100 d-flex flex-direction-column">
+            <div class="kpi-icon-wrapper kpi-icon-purple">
+              <i class="fa-solid fa-briefcase"></i>
+            </div>
+            <h4 class="text-white fs-5 mb-2">Recruiter Portal</h4>
+            <p class="text-muted small mb-3">AI Candidate Ranking algorithm, hiring funnel tracking, candidate shortlisting, and live video panel.</p>
+            <ul class="list-unstyled small text-light mb-4 flex-grow-1">
+              <li class="mb-2"><i class="fa-solid fa-check text-purple me-2"></i> AI Candidate Ranking</li>
+              <li class="mb-2"><i class="fa-solid fa-check text-purple me-2"></i> Hiring Funnel Analytics</li>
+              <li class="mb-2"><i class="fa-solid fa-check text-purple me-2"></i> Shortlist / Reject Hub</li>
+              <li class="mb-2"><i class="fa-solid fa-check text-purple me-2"></i> Admin Approval Protected</li>
+            </ul>
+            <a href="/pages/register.html" class="btn btn-sm btn-copilot-secondary w-100">Sign Up as Recruiter</a>
+          </div>
+        </div>
+
+        <!-- HR Card -->
+        <div class="col-md-6 col-lg-3">
+          <div class="glass-card p-4 h-100 d-flex flex-direction-column">
+            <div class="kpi-icon-wrapper kpi-icon-green">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+            <h4 class="text-white fs-5 mb-2">HR Management</h4>
+            <p class="text-muted small mb-3">Interview scheduling calendar, automated candidate room link invitations, and attendance tracking.</p>
+            <ul class="list-unstyled small text-light mb-4 flex-grow-1">
+              <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> 7-Day Interview Outlook</li>
+              <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> Room Dispatcher</li>
+              <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> Attendance Tracking</li>
+              <li class="mb-2"><i class="fa-solid fa-check text-success me-2"></i> Candidate Comms</li>
+            </ul>
+            <a href="/pages/register.html" class="btn btn-sm btn-copilot-secondary w-100">Sign Up as HR</a>
+          </div>
+        </div>
+
+        <!-- Admin Card -->
+        <div class="col-md-6 col-lg-3">
+          <div class="glass-card p-4 h-100 d-flex flex-direction-column">
+            <div class="kpi-icon-wrapper kpi-icon-amber">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <h4 class="text-white fs-5 mb-2">Admin Command</h4>
+            <p class="text-muted small mb-3">Recruiter verification moderation, user lifecycle management, audit security logs, and platform growth metrics.</p>
+            <ul class="list-unstyled small text-light mb-4 flex-grow-1">
+              <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Recruiter Approvals</li>
+              <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> User Access Control</li>
+              <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Security Audit Trail</li>
+              <li class="mb-2"><i class="fa-solid fa-check text-warning me-2"></i> Platform Health KPIs</li>
+            </ul>
+            <a href="/pages/login.html" class="btn btn-sm btn-copilot-secondary w-100">Admin Sign In</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Live Tools Section -->
+  <section class="py-5" id="interactive" style="background:rgba(0,0,0,0.25);">
+    <div class="container py-4">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <span class="badge badge-glass-cyan mb-2">Live WebRTC & Sandbox</span>
+          <h2 class="display-6 fw-bold text-white mb-3">Real-Time Interview Infrastructure</h2>
+          <p class="text-muted mb-4">
+            Integrated WebRTC video calls with low-latency peer connections, screen sharing, in-call chat, and call recording alongside a multi-language coding challenge IDE.
+          </p>
+
+          <div class="d-flex flex-column gap-3">
+            <div class="d-flex gap-3 align-items-start">
+              <div class="avatar-circle" style="width:40px;height:40px;background:rgba(56,189,248,0.15);color:#38bdf8;">
+                <i class="fa-solid fa-video"></i>
+              </div>
+              <div>
+                <h6 class="text-white mb-1">WebRTC Video Calling & Screen Sharing</h6>
+                <p class="text-muted small mb-0">Direct peer-to-peer connection with STUN fallback, mic/camera mute, in-call chat, and client-side call recording.</p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3 align-items-start">
+              <div class="avatar-circle" style="width:40px;height:40px;background:rgba(124,58,237,0.15);color:#c084fc;">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <div>
+                <h6 class="text-white mb-1">Multi-Language Code Runner</h6>
+                <p class="text-muted small mb-0">Built-in coding editor for JavaScript, Python, and Java with automated test-case evaluation and timers.</p>
+              </div>
+            </div>
+
+            <div class="d-flex gap-3 align-items-start">
+              <div class="avatar-circle" style="width:40px;height:40px;background:rgba(16,185,129,0.15);color:#34d399;">
+                <i class="fa-solid fa-file-waveform"></i>
+              </div>
+              <div>
+                <h6 class="text-white mb-1">AI ATS Resume Scanner</h6>
+                <p class="text-muted small mb-0">Extracts skills, identifies missing keywords, and evaluates formatting for applicant tracking systems.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="glass-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <div class="d-flex align-items-center gap-2">
+                <i class="fa-solid fa-code text-cyan"></i>
+                <span class="text-white fw-semibold">Interactive Code Sandbox Preview</span>
+              </div>
+              <span class="badge badge-glass-success">JavaScript</span>
+            </div>
+            <pre class="p-3 rounded font-monospace small mb-3" style="background:#070a12; color:#38bdf8; border:1px solid rgba(255,255,255,0.06); line-height:1.6;">
+function twoSum(nums, target) {
+  const map = new Map();
+  for (let i = 0; i &lt; nums.length; i++) {
+    const complement = target - nums[i];
+    if (map.has(complement)) {
+      return [map.get(complement), i];
+    }
+    map.set(nums[i], i);
+  }
+  return [];
+}</pre>
+            <div class="d-flex justify-content-between align-items-center">
+              <div class="test-pill pill-pass m-0">
+                <i class="fa-solid fa-check"></i> 4/4 Test Cases Passed (14ms)
+              </div>
+              <a href="/pages/coding-interview.html" class="btn btn-sm btn-copilot-primary">
+                Open Full IDE <i class="fa-solid fa-arrow-right ms-1"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="py-5 text-center">
+    <div class="container py-4">
+      <div class="glass-card p-5 mx-auto" style="max-width:840px;">
+        <h2 class="display-6 fw-bold text-white mb-3">Ready To Supercharge Your Interview Readiness?</h2>
+        <p class="text-muted fs-5 mb-4">
+          Join unlimited real candidates and recruiters. Real email OTP verification, AI answer evaluations, and comprehensive analytics.
+        </p>
+        <div class="d-flex justify-content-center gap-3">
+          <a href="/pages/register.html" class="btn btn-copilot-primary btn-lg px-4">Create Free Account</a>
+          <a href="/pages/login.html" class="btn btn-copilot-secondary btn-lg px-4">Sign In</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-4 border-top border-secondary border-opacity-25 mt-5">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-3 text-muted small">
+      <div>
+        &copy; 2026 AI Interview Copilot. Built with Node.js, Express, MongoDB, WebRTC, and Chart.js.
+      </div>
+      <div class="d-flex gap-3">
+        <a href="/pages/login.html" class="text-muted">Sign In</a>
+        <a href="/pages/register.html" class="text-muted">Register</a>
+        <a href="/pages/coding-interview.html" class="text-muted">Coding IDE</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    // Update navbar if already logged in
+    document.addEventListener('DOMContentLoaded', () => {
+      const user = Auth.getUser();
+      const token = Auth.getToken();
+      if (user && token) {
+        const authBtns = document.getElementById('nav-auth-buttons');
+        if (authBtns) {
+          authBtns.innerHTML = `
+            <a href="#" onclick="Auth.redirectToRoleDashboard('${user.role}')" class="btn btn-copilot-secondary">
+              <i class="fa-solid fa-gauge me-1"></i> Dashboard
+            </a>
+            <button onclick="Auth.logout()" class="btn btn-outline-danger btn-sm">
+              <i class="fa-solid fa-arrow-right-from-bracket"></i>
+            </button>
+          `;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

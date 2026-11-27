@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Resume Scanner & ATS Optimizer – AI Interview Copilot</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <style>
+    .upload-zone {
+      border: 2px dashed rgba(255, 255, 255, 0.15);
+      border-radius: 16px;
+      padding: 48px 24px;
+      text-align: center;
+      background: rgba(17, 24, 39, 0.4);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .upload-zone:hover {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.05);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="auth-brand-icon" style="width:36px;height:36px;font-size:1.1rem;">
+          <i class="fa-solid fa-brain"></i>
+        </div>
+        <div class="fw-bold fs-5 text-white">Interview <span class="gradient-text">Copilot</span></div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Overview</div>
+        <a href="/pages/candidate-dashboard.html" class="nav-link-item">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="/pages/resume-analyzer.html" class="nav-link-item active">
+          <i class="fa-solid fa-file-waveform"></i>
+          <span>AI Resume Scanner</span>
+        </a>
+
+        <div class="nav-section-title">Practice & Assessment</div>
+        <a href="/pages/mock-interview.html" class="nav-link-item">
+          <i class="fa-solid fa-microphone-lines"></i>
+          <span>AI Mock Interview</span>
+        </a>
+        <a href="/pages/coding-interview.html" class="nav-link-item">
+          <i class="fa-solid fa-code"></i>
+          <span>Coding Sandbox</span>
+        </a>
+        <a href="/pages/live-interview.html" class="nav-link-item">
+          <i class="fa-solid fa-video"></i>
+          <span>Live Video Panel</span>
+        </a>
+
+        <div class="nav-section-title">Account</div>
+        <a href="#" class="nav-link-item btn-action-logout text-danger">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Sign Out</span>
+        </a>
+      </nav>
+
+      <div class="p-3 border-top border-secondary border-opacity-25 d-flex align-items-center gap-3">
+        <div class="avatar-circle auth-user-avatar">A</div>
+        <div class="overflow-hidden">
+          <div class="fw-semibold text-white small text-truncate auth-user-name">Candidate</div>
+          <div class="badge badge-glass-cyan" style="font-size:0.68rem;">Candidate</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <header class="topbar">
+        <div class="d-flex align-items-center gap-3">
+          <a href="/pages/candidate-dashboard.html" class="btn btn-sm btn-copilot-secondary">
+            <i class="fa-solid fa-arrow-left me-1"></i> Dashboard
+          </a>
+          <h4 class="mb-0 text-white fw-bold">AI Resume Scanner & ATS Optimizer</h4>
+        </div>
+      </header>
+
+      <div class="p-4 p-lg-5">
+        <div class="row g-4 mb-4">
+          <!-- Upload Box Column -->
+          <div class="col-lg-6">
+            <div class="glass-card p-4 h-100">
+              <h5 class="text-white fw-bold mb-2">Upload Candidate Resume (PDF, DOCX)</h5>
+              <p class="text-muted small mb-4">
+                Our parser scans your resume across 200+ industry frameworks, evaluates ATS compliance keywords, and provides actionable improvements.
+              </p>
+
+              <form id="resume-upload-form">
+                <!-- Target Role Selection -->
+                <div class="mb-3">
+                  <label class="form-label text-light small fw-medium">Target Job Role</label>
+                  <select class="form-select form-select-glass" id="resume-target-role">
+                    <option value="Full Stack Developer">Full Stack Developer</option>
+                    <option value="Python Developer">Python Developer</option>
+                    <option value="Frontend Developer">Frontend Developer</option>
+                    <option value="Backend Developer">Backend Developer</option>
+                    <option value="AI / Machine Learning Engineer">AI / Machine Learning Engineer</option>
+                    <option value="Data Analyst">Data Analyst</option>
+                    <option value="Data Scientist">Data Scientist</option>
+                    <option value="Java Developer">Java Developer</option>
+                    <option value="QA / Automation Engineer">QA / Automation Engineer</option>
+                  </select>
+                </div>
+
+                <!-- Optional Job Description for Targeted ATS Match -->
+                <div class="mb-3">
+                  <label class="form-label text-light small fw-medium d-flex justify-content-between align-items-center">
+                    <span>Job Description (Optional)</span>
+                    <small class="text-muted">Targeted Keyword Comparison</small>
+                  </label>
+                  <textarea class="form-control form-control-glass font-sans" id="resume-jd-input" rows="3" placeholder="Paste job description to calculate exact keyword match against job requirements..."></textarea>
+                </div>
+
+                <!-- Drag & Drop Zone -->
+                <div class="upload-zone mb-3" id="resume-drop-zone">
+                  <input type="file" id="resume-file-input" accept=".pdf,.docx,.doc,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword" class="d-none">
+                  <div class="avatar-circle mx-auto mb-3" style="width:56px;height:56px;background:rgba(56,189,248,0.15);color:#38bdf8;">
+                    <i class="fa-solid fa-cloud-arrow-up fs-4"></i>
+                  </div>
+                  <h6 class="text-white fw-semibold mb-1">Click to browse or drag & drop PDF / DOCX here</h6>
+                  <p class="text-muted small mb-0">PDF and DOCX up to 10MB supported</p>
+                  <div id="selected-file-name" class="mt-2 text-cyan fw-bold small d-none"></div>
+                </div>
+
+                <div class="d-flex gap-2">
+                  <button type="submit" class="btn btn-copilot-primary flex-grow-1 py-3" id="btn-analyze-resume" disabled>
+                    <i class="fa-solid fa-wand-magic-sparkles me-2"></i> Analyze Resume
+                  </button>
+                  <button type="button" class="btn btn-copilot-secondary py-3 px-3 d-none" id="btn-rescan-existing" title="Re-evaluate existing resume against selected role and JD">
+                    <i class="fa-solid fa-arrows-rotate me-1"></i> Rescan
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+          <!-- ATS Overview Guidance -->
+          <div class="col-lg-6">
+            <div class="glass-card p-4 h-100">
+              <h5 class="text-white fw-bold mb-3"><i class="fa-solid fa-circle-info text-info me-2"></i>How ATS Scoring Works</h5>
+              <div class="d-flex flex-column gap-3 small text-muted">
+                <div class="p-3 rounded glass-card" style="background:rgba(255,255,255,0.02);">
+                  <strong class="text-white d-block mb-1">1. Keyword & Skill Density (35 pts)</strong>
+                  Matches technical stacks, libraries, frameworks, and developer tools against role benchmarks.
+                </div>
+                <div class="p-3 rounded glass-card" style="background:rgba(255,255,255,0.02);">
+                  <strong class="text-white d-block mb-1">2. Experience & Quantifiable Achievements (25 pts)</strong>
+                  Identifies action verbs and metrics (e.g. "reduced latency by 35%").
+                </div>
+                <div class="p-3 rounded glass-card" style="background:rgba(255,255,255,0.02);">
+                  <strong class="text-white d-block mb-1">3. Structural ATS Formatting (20 pts)</strong>
+                  Ensures clear section headings, education markers, and contact links (GitHub, LinkedIn).
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analysis Results Card (Hidden until analyzed or loaded) -->
+        <div class="glass-card p-4 d-none" id="resume-results-card">
+          <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 pb-3 border-bottom border-secondary border-opacity-25 gap-3">
+            <div>
+              <span class="badge badge-glass-cyan mb-1">AI Report Ready</span>
+              <h4 class="text-white fw-bold mb-0">ATS Compliance & Resume Breakdown</h4>
+            </div>
+            <div class="d-flex align-items-center gap-3">
+              <div class="text-end">
+                <div class="display-6 fw-bold text-cyan" id="ats-score-value">--%</div>
+                <small class="text-muted">ATS Score</small>
+              </div>
+              <span class="badge" id="ats-rating-badge">Ready</span>
+            </div>
+          </div>
+
+          <!-- AI Executive Summary -->
+          <div class="p-3 mb-4 rounded" style="background:rgba(56,189,248,0.06); border-left:4px solid #38bdf8;">
+            <strong class="text-white d-block mb-1"><i class="fa-solid fa-sparkles text-info me-1"></i> Executive Summary</strong>
+            <p class="text-light mb-0 small" id="resume-summary-text">Parsing complete.</p>
+          </div>
+
+          <div class="row g-4 mb-4">
+            <!-- Extracted Skills -->
+            <div class="col-md-6">
+              <h6 class="text-white fw-semibold mb-2">
+                <i class="fa-solid fa-circle-check text-success me-1"></i> Technical Skills Identified
+              </h6>
+              <div class="p-3 rounded glass-card" id="extracted-skills-list" style="min-height:120px;">
+                <span class="text-muted small">Loading skills...</span>
+              </div>
+            </div>
+
+            <!-- Missing Skills -->
+            <div class="col-md-6">
+              <h6 class="text-white fw-semibold mb-2">
+                <i class="fa-solid fa-triangle-exclamation text-warning me-1"></i> Recommended Skills to Add
+              </h6>
+              <div class="p-3 rounded glass-card" id="missing-skills-list" style="min-height:120px;">
+                <span class="text-muted small">Loading missing keywords...</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Projects Detected in Resume -->
+          <div class="mb-4 d-none" id="resume-projects-container">
+            <h6 class="text-white fw-semibold mb-2">
+              <i class="fa-solid fa-diagram-project text-cyan me-1"></i> Technical Projects Extracted from Resume
+            </h6>
+            <div class="p-3 rounded glass-card" id="resume-projects-list">
+              <!-- populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Improvement Suggestions -->
+          <div>
+            <h6 class="text-white fw-semibold mb-2">
+              <i class="fa-solid fa-lightbulb text-warning me-1"></i> Actionable Optimization Suggestions
+            </h6>
+            <ul class="list-unstyled p-3 rounded glass-card mb-0" id="resume-suggestions-list">
+              <!-- populated dynamically -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/resume-analyzer.js"></script>
+</body>
+</html>

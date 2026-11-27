@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Recruiter Portal – AI Interview Copilot</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="auth-brand-icon" style="width:36px;height:36px;font-size:1.1rem;background:linear-gradient(135deg,#7c3aed,#d946ef);">
+          <i class="fa-solid fa-briefcase"></i>
+        </div>
+        <div class="fw-bold fs-5 text-white">Recruiter <span class="gradient-text">Portal</span></div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Hiring Management</div>
+        <a href="/pages/recruiter-dashboard.html" class="nav-link-item active">
+          <i class="fa-solid fa-chart-column"></i>
+          <span>Hiring Dashboard</span>
+        </a>
+        <a href="#candidates-ranking-section" class="nav-link-item">
+          <i class="fa-solid fa-ranking-star"></i>
+          <span>AI Candidate Ranking</span>
+        </a>
+        <a href="/pages/live-interview.html" class="nav-link-item">
+          <i class="fa-solid fa-video"></i>
+          <span>Live Interview Room</span>
+        </a>
+
+        <div class="nav-section-title">Account</div>
+        <a href="#" class="nav-link-item btn-action-logout text-danger">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Sign Out</span>
+        </a>
+      </nav>
+
+      <div class="p-3 border-top border-secondary border-opacity-25 d-flex align-items-center gap-3">
+        <div class="avatar-circle auth-user-avatar" style="background:linear-gradient(135deg,#7c3aed,#d946ef);">R</div>
+        <div class="overflow-hidden">
+          <div class="fw-semibold text-white small text-truncate auth-user-name">Recruiter</div>
+          <div class="badge badge-glass-purple" style="font-size:0.68rem;">Verified Recruiter</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="btn btn-link text-white d-lg-none p-0 fs-4" id="sidebar-toggle-btn">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h4 class="mb-0 text-white fw-bold">Recruiter Intelligence & Hiring Funnel</h4>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+          <div class="user-badge">
+            <div class="avatar-circle auth-user-avatar" style="background:linear-gradient(135deg,#7c3aed,#d946ef);">R</div>
+            <div class="d-none d-md-block text-start">
+              <div class="fw-semibold text-white small auth-user-name">Recruiter Lead</div>
+              <div class="text-muted" style="font-size:0.72rem;">Talent Acquisition</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="p-4 p-lg-5">
+        <!-- 4 Recruiter KPI Cards Grid -->
+        <div class="row g-4 mb-4">
+          <div class="col-sm-6 col-xl-3">
+            <div class="glass-card kpi-card">
+              <div class="kpi-icon-wrapper kpi-icon-blue">
+                <i class="fa-solid fa-calendar-check"></i>
+              </div>
+              <div class="kpi-value" id="kpi-recruiter-open">0</div>
+              <div class="kpi-label">Open Interviews</div>
+              <div class="kpi-trend trend-up">
+                <i class="fa-solid fa-arrow-trend-up"></i> Active Pipeline
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="glass-card kpi-card">
+              <div class="kpi-icon-wrapper kpi-icon-purple">
+                <i class="fa-solid fa-users"></i>
+              </div>
+              <div class="kpi-value" id="kpi-recruiter-candidates">0</div>
+              <div class="kpi-label">Candidates Applied</div>
+              <div class="kpi-trend trend-up">
+                <i class="fa-solid fa-plus"></i> Real accounts
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="glass-card kpi-card">
+              <div class="kpi-icon-wrapper kpi-icon-green">
+                <i class="fa-solid fa-user-check"></i>
+              </div>
+              <div class="kpi-value" id="kpi-recruiter-shortlisted">0</div>
+              <div class="kpi-label">Shortlisted Candidates</div>
+              <div class="kpi-trend trend-up">
+                <i class="fa-solid fa-star"></i> High ATS score
+              </div>
+            </div>
+          </div>
+
+          <div class="col-sm-6 col-xl-3">
+            <div class="glass-card kpi-card">
+              <div class="kpi-icon-wrapper kpi-icon-amber">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <div class="kpi-value" id="kpi-recruiter-progress">42%</div>
+              <div class="kpi-label">Hiring Conversion Rate</div>
+              <div class="kpi-trend trend-up">
+                <i class="fa-solid fa-chart-line"></i> Funnel efficiency
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hiring Funnel Chart (Chart.js) -->
+        <div class="glass-card p-4 mb-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <div>
+              <h5 class="text-white fw-bold mb-0">Hiring Pipeline Funnel</h5>
+              <small class="text-muted">Applicant volume across application to offer stages</small>
+            </div>
+            <span class="badge badge-glass-purple">Chart.js Analytics</span>
+          </div>
+          <div style="height: 260px; position: relative;">
+            <canvas id="hiringFunnelChart"></canvas>
+          </div>
+        </div>
+
+        <!-- Scheduled Live Interviews Panel -->
+        <div class="glass-card p-4 mb-4" id="scheduled-interviews-section">
+          <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-3">
+            <div>
+              <span class="badge badge-glass-purple mb-1">WebRTC Live Interviews</span>
+              <h5 class="text-white fw-bold mb-0">Scheduled Technical Interview Sessions</h5>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <input type="text" id="quick-join-room-input" class="form-control form-control-glass form-control-sm" placeholder="Enter Room ID (e.g. room_1deb195c4113)" style="width:230px;">
+              <button class="btn btn-sm btn-copilot-primary text-nowrap" onclick="quickJoinRoom()">
+                <i class="fa-solid fa-arrow-right-to-bracket me-1"></i> Join Room
+              </button>
+            </div>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table-glass">
+              <thead>
+                <tr>
+                  <th>Session Title</th>
+                  <th>Candidate</th>
+                  <th>Room ID</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="recruiter-interviews-table-body">
+                <tr>
+                  <td colspan="5" class="text-center py-4 text-muted">
+                    <i class="fa-solid fa-spinner fa-spin me-2"></i> Loading scheduled interviews...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- AI Candidate Ranking Table -->
+        <div class="glass-card p-4" id="candidates-ranking-section">
+          <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+            <div>
+              <span class="badge badge-glass-cyan mb-1">Composite AI Matching</span>
+              <h5 class="text-white fw-bold mb-0">AI Candidate Rankings & Decision Panel</h5>
+            </div>
+            <span class="text-muted small">ATS (35%) + Mock Score (45%) + Coding (20%)</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table-glass">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Candidate Profile</th>
+                  <th>Skills Extracted</th>
+                  <th>Composite AI Score</th>
+                  <th>Resume</th>
+                  <th>Action Decision</th>
+                </tr>
+              </thead>
+              <tbody id="ranked-candidates-table-body">
+                <tr>
+                  <td colspan="6" class="text-center py-4 text-muted">
+                    <i class="fa-solid fa-spinner fa-spin me-2"></i> Computing AI candidate rankings...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Recruiter Decision Modal -->
+  <div class="modal fade" id="recruiterDecisionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content glass-card text-white border-secondary" style="background: rgba(17, 24, 39, 0.98);">
+        <div class="modal-header border-secondary border-opacity-25">
+          <h5 class="modal-title fw-bold">Update Candidate Decision</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="text-muted small mb-2">Candidate:</p>
+          <h6 class="text-white fw-bold mb-3" id="decisionModalCandidateName">Candidate Name</h6>
+          
+          <div class="mb-3">
+            <label class="form-label text-muted small fw-medium">Decision Status</label>
+            <div>
+              <span class="badge" id="decisionTypeDisplay">SHORTLISTED</span>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label for="decisionNotesInput" class="form-label text-light small fw-medium">Interviewer Feedback Notes</label>
+            <textarea class="form-control form-control-glass" id="decisionNotesInput" rows="4" placeholder="Add specific technical strengths or feedback for the candidate..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer border-secondary border-opacity-25">
+          <button type="button" class="btn btn-copilot-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-copilot-primary" id="btn-submit-decision" onclick="submitDecision()">
+            Confirm Decision & Notify Candidate
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/socket-client.js"></script>
+  <script src="/js/recruiter.js"></script>
+</body>
+</html>

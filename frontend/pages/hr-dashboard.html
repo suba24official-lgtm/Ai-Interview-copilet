@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HR Management Portal – AI Interview Copilot</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="auth-brand-icon" style="width:36px;height:36px;font-size:1.1rem;background:linear-gradient(135deg,#10b981,#3b82f6);">
+          <i class="fa-solid fa-calendar-check"></i>
+        </div>
+        <div class="fw-bold fs-5 text-white">HR <span class="gradient-text">Portal</span></div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Operations</div>
+        <a href="/pages/hr-dashboard.html" class="nav-link-item active">
+          <i class="fa-solid fa-calendar-days"></i>
+          <span>HR Dashboard</span>
+        </a>
+        <a href="#" class="nav-link-item" data-bs-toggle="modal" data-bs-target="#scheduleInterviewModal">
+          <i class="fa-solid fa-clock"></i>
+          <span>Schedule Interview</span>
+        </a>
+        <a href="/pages/live-interview.html" class="nav-link-item">
+          <i class="fa-solid fa-video"></i>
+          <span>Interview Panel</span>
+        </a>
+
+        <div class="nav-section-title">Account</div>
+        <a href="#" class="nav-link-item btn-action-logout text-danger">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Sign Out</span>
+        </a>
+      </nav>
+
+      <div class="p-3 border-top border-secondary border-opacity-25 d-flex align-items-center gap-3">
+        <div class="avatar-circle auth-user-avatar" style="background:linear-gradient(135deg,#10b981,#3b82f6);">H</div>
+        <div class="overflow-hidden">
+          <div class="fw-semibold text-white small text-truncate auth-user-name">HR Lead</div>
+          <div class="badge badge-glass-success" style="font-size:0.68rem;">HR Coordinator</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="btn btn-link text-white d-lg-none p-0 fs-4" id="sidebar-toggle-btn">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h4 class="mb-0 text-white fw-bold">HR Scheduling & Attendance Coordination</h4>
+        </div>
+
+        <button class="btn btn-copilot-primary btn-sm" data-bs-toggle="modal" data-bs-target="#scheduleInterviewModal">
+          <i class="fa-solid fa-calendar-plus me-1"></i> Schedule Interview
+        </button>
+      </header>
+
+      <div class="p-4 p-lg-5">
+        <!-- 3 HR KPI Cards Grid -->
+        <div class="row g-4 mb-4">
+          <div class="col-md-4">
+            <div class="glass-card kpi-card">
+              <div class="kpi-icon-wrapper kpi-icon-green">
+                <i class="fa-solid fa-calendar-day"></i>
+              </div>
+              <div class="kpi-value" id="kpi-hr-today">0</div>
+              <div class="kpi-label">Today's Scheduled Interviews</div>
+              <div class="kpi-trend trend-up">
+                <i class="fa-solid fa-clock"></i> Active schedule
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="glass-card kpi-card">
+              <div class="kpi-icon-wrapper kpi-icon-blue">
+                <i class="fa-solid fa-envelope-open-text"></i>
+              </div>
+              <div class="kpi-value" id="kpi-hr-pending">0</div>
+              <div class="kpi-label">Pending Invitations</div>
+              <div class="kpi-trend trend-up">
+                <i class="fa-solid fa-hourglass-half"></i> Awaiting candidate joining
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="glass-card kpi-card">
+              <div class="kpi-icon-wrapper kpi-icon-purple">
+                <i class="fa-solid fa-clipboard-check"></i>
+              </div>
+              <div class="kpi-value" id="kpi-hr-completed">0</div>
+              <div class="kpi-label">Completed Interviews</div>
+              <div class="kpi-trend trend-up">
+                <i class="fa-solid fa-check-double"></i> Feedback logged
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Today's Schedule Overview -->
+        <div class="glass-card p-4 mb-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="text-white fw-bold mb-0"><i class="fa-solid fa-sun text-warning me-2"></i>Today's Agenda</h5>
+            <span class="badge badge-glass-cyan">Real-time</span>
+          </div>
+          <div id="hr-today-interviews-list">
+            <div class="text-muted text-center py-3">Loading today's interviews...</div>
+          </div>
+        </div>
+
+        <!-- 7-Day Upcoming Outlook Table -->
+        <div class="glass-card p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="text-white fw-bold mb-0">Upcoming 7-Day Interview Calendar</h5>
+            <span class="badge badge-glass-purple">Outlook</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table-glass">
+              <thead>
+                <tr>
+                  <th>Session Title & Category</th>
+                  <th>Candidate</th>
+                  <th>Assigned Recruiter</th>
+                  <th>Date & Time</th>
+                  <th>Attendance Status</th>
+                  <th>Room Access</th>
+                </tr>
+              </thead>
+              <tbody id="hr-calendar-table-body">
+                <tr>
+                  <td colspan="6" class="text-center py-4 text-muted">
+                    <i class="fa-solid fa-spinner fa-spin me-2"></i> Loading schedule calendar...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Schedule Interview Modal -->
+  <div class="modal fade" id="scheduleInterviewModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content glass-card text-white border-secondary" style="background: rgba(17, 24, 39, 0.98);">
+        <div class="modal-header border-secondary border-opacity-25">
+          <h5 class="modal-title fw-bold">Schedule Technical Interview</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="hr-schedule-form">
+          <div class="modal-body">
+            <div class="mb-3">
+              <label class="form-label text-light small fw-medium">Interview Title</label>
+              <input type="text" class="form-control form-control-glass" id="sched-title" placeholder="e.g. Senior Full Stack Technical Round" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label text-light small fw-medium">Role Category</label>
+              <select class="form-select form-select-glass" id="sched-role">
+                <option value="Full Stack Developer">Full Stack Developer</option>
+                <option value="Frontend Developer">Frontend Developer</option>
+                <option value="Backend Developer">Backend Developer</option>
+                <option value="Python Developer">Python Developer</option>
+                <option value="Data Analyst / AI">Data Analyst / AI</option>
+              </select>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label text-light small fw-medium">Candidate Email</label>
+              <input type="email" class="form-control form-control-glass" id="sched-candidate-email" placeholder="candidate@example.com" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label text-light small fw-medium">Assign Recruiter Email (Optional)</label>
+              <input type="email" class="form-control form-control-glass" id="sched-recruiter-email" placeholder="recruiter@example.com">
+            </div>
+
+            <div class="row g-2 mb-3">
+              <div class="col-7">
+                <label class="form-label text-light small fw-medium">Date & Time</label>
+                <input type="datetime-local" class="form-control form-control-glass" id="sched-datetime" required>
+              </div>
+              <div class="col-5">
+                <label class="form-label text-light small fw-medium">Duration (Min)</label>
+                <input type="number" class="form-control form-control-glass" id="sched-duration" value="45" min="15" max="180">
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer border-secondary border-opacity-25">
+            <button type="button" class="btn btn-copilot-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-copilot-primary">
+              <i class="fa-solid fa-calendar-check me-2"></i> Confirm Schedule
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/socket-client.js"></script>
+  <script src="/js/hr.js"></script>
+</body>
+</html>

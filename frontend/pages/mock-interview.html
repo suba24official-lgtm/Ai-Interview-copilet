@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Mock Interview Session – AI Interview Copilot</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <link rel="stylesheet" href="/css/interview.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="auth-brand-icon" style="width:36px;height:36px;font-size:1.1rem;">
+          <i class="fa-solid fa-brain"></i>
+        </div>
+        <div class="fw-bold fs-5 text-white">Interview <span class="gradient-text">Copilot</span></div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Overview</div>
+        <a href="/pages/candidate-dashboard.html" class="nav-link-item">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="/pages/resume-analyzer.html" class="nav-link-item">
+          <i class="fa-solid fa-file-waveform"></i>
+          <span>AI Resume Scanner</span>
+        </a>
+
+        <div class="nav-section-title">Practice & Assessment</div>
+        <a href="/pages/mock-interview.html" class="nav-link-item active">
+          <i class="fa-solid fa-microphone-lines"></i>
+          <span>AI Mock Interview</span>
+        </a>
+        <a href="/pages/coding-interview.html" class="nav-link-item">
+          <i class="fa-solid fa-code"></i>
+          <span>Coding Sandbox</span>
+        </a>
+        <a href="/pages/live-interview.html" class="nav-link-item">
+          <i class="fa-solid fa-video"></i>
+          <span>Live Video Panel</span>
+        </a>
+
+        <div class="nav-section-title">Account</div>
+        <a href="#" class="nav-link-item btn-action-logout text-danger">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Sign Out</span>
+        </a>
+      </nav>
+
+      <div class="p-3 border-top border-secondary border-opacity-25 d-flex align-items-center gap-3">
+        <div class="avatar-circle auth-user-avatar">A</div>
+        <div class="overflow-hidden">
+          <div class="fw-semibold text-white small text-truncate auth-user-name">Candidate</div>
+          <div class="badge badge-glass-cyan" style="font-size:0.68rem;">Candidate</div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="d-flex align-items-center gap-3">
+          <a href="/pages/candidate-dashboard.html" class="btn btn-sm btn-copilot-secondary">
+            <i class="fa-solid fa-arrow-left me-1"></i> Dashboard
+          </a>
+          <h4 class="mb-0 text-white fw-bold">AI Mock Interview Simulator</h4>
+        </div>
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge badge-glass-purple font-monospace fs-6" id="speech-time-display">00:00</span>
+        </div>
+      </header>
+
+      <div class="p-4 p-lg-5">
+        <!-- Active Session Resume Banner (Shown if an incomplete interview session exists) -->
+        <div class="glass-card p-3 mb-4 border-info d-none" id="active-session-banner">
+          <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+              <div class="d-flex align-items-center gap-2 mb-1">
+                <span class="badge badge-glass-warning">In-Progress Session Detected</span>
+                <span class="text-white fw-semibold" id="active-session-title">Mock Interview</span>
+              </div>
+              <small class="text-muted" id="active-session-details">
+                3 of 5 questions answered (60% completion). You can resume right where you left off.
+              </small>
+            </div>
+            <div class="d-flex gap-2">
+              <button type="button" class="btn btn-sm btn-copilot-primary px-3" id="btn-resume-active-session">
+                <i class="fa-solid fa-play me-1"></i> Continue Interview
+              </button>
+              <button type="button" class="btn btn-sm btn-copilot-secondary px-3" id="btn-dismiss-active-session">
+                Start New Session
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage 1: Setup Card (Shown first) -->
+        <div class="glass-card p-4 p-lg-5 mx-auto" style="max-width: 720px;" id="mock-setup-container">
+          <div class="text-center mb-4">
+            <div class="avatar-circle mx-auto mb-3" style="width:64px;height:64px;background:rgba(124,58,237,0.15);color:#c084fc;">
+              <i class="fa-solid fa-microphone-lines fs-3"></i>
+            </div>
+            <h3 class="text-white fw-bold">Configure Your AI Mock Interview</h3>
+            <p class="text-muted small mb-0">Questions are personalized using your uploaded resume, selected role, and optional job description.</p>
+          </div>
+
+          <!-- Resume Status Indicator -->
+          <div class="p-3 mb-4 rounded glass-card border border-secondary border-opacity-25" id="resume-status-callout">
+            <div class="d-flex align-items-center justify-content-between">
+              <div class="d-flex align-items-center gap-2">
+                <i class="fa-solid fa-file-lines text-cyan fs-5"></i>
+                <div>
+                  <span class="text-white small fw-semibold d-block" id="resume-status-title">Checking uploaded resume...</span>
+                  <small class="text-muted" id="resume-status-subtitle">Looking for existing ATS parsed data</small>
+                </div>
+              </div>
+              <a href="/pages/resume-analyzer.html" class="btn btn-sm btn-copilot-secondary" style="font-size:0.75rem;">
+                <i class="fa-solid fa-cloud-arrow-up me-1"></i> Update Resume
+              </a>
+            </div>
+          </div>
+
+          <form id="mock-setup-form">
+            <div class="mb-3">
+              <label class="form-label text-light small fw-medium">Select Target Role</label>
+              <select class="form-select form-select-glass" id="mock-role-select">
+                <option value="Full Stack Developer">Full Stack Developer (React, Node, Mongo, REST)</option>
+                <option value="Python Developer">Python Developer (GIL, FastAPI, Generators, Async)</option>
+                <option value="Frontend Developer">Frontend Developer (WebRTC, CRP, State Management, CSS)</option>
+                <option value="Backend Developer">Backend Developer (Microservices, Databases, Caching, APIs)</option>
+                <option value="AI / Machine Learning Engineer">AI / Machine Learning Engineer (ML, Transformers, PyTorch)</option>
+                <option value="Data Analyst">Data Analyst (SQL, Pandas, Power BI, EDA)</option>
+                <option value="Data Scientist">Data Scientist (Machine Learning, Statistics, Python)</option>
+                <option value="Java Developer">Java Developer (Spring Boot, Multithreading, JVM)</option>
+                <option value="QA / Automation Engineer">QA / Automation Engineer (Selenium, Jest, Cypress, CI/CD)</option>
+              </select>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-sm-6">
+                <label class="form-label text-light small fw-medium">Experience Level</label>
+                <select class="form-select form-select-glass" id="mock-exp-select">
+                  <option value="Entry Level / Fresher">Entry Level / Fresher (0-1 Years)</option>
+                  <option value="Mid-Level">Mid-Level (2-4 Years)</option>
+                  <option value="Senior Level">Senior Level (5+ Years)</option>
+                </select>
+              </div>
+
+              <div class="col-sm-6">
+                <label class="form-label text-light small fw-medium">Difficulty Level</label>
+                <select class="form-select form-select-glass" id="mock-diff-select">
+                  <option value="Medium">Medium (Balanced Technical & Practical)</option>
+                  <option value="Easy">Easy (Core Fundamentals & Projects)</option>
+                  <option value="Hard">Hard (Deep Architecture & Edge Cases)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label text-light small fw-medium">Number of Questions</label>
+              <select class="form-select form-select-glass" id="mock-count-select">
+                <option value="5" selected>5 Questions (Recommended Standard Interview)</option>
+                <option value="3">3 Questions (Quick Practice Session)</option>
+                <option value="10">10 Questions (Comprehensive Deep-Dive Session)</option>
+              </select>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label text-light small fw-medium d-flex justify-content-between align-items-center">
+                <span>Job Description (Optional)</span>
+                <small class="text-muted">Targeted Question Personalization</small>
+              </label>
+              <textarea class="form-control form-control-glass font-sans" id="mock-jd-input" rows="3" placeholder="Paste target job description to generate questions testing required responsibilities and technologies..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-copilot-primary w-100 py-3" id="btn-start-mock-generate">
+              <i class="fa-solid fa-bolt me-2"></i> Launch AI Interview Session
+            </button>
+          </form>
+        </div>
+
+        <!-- Stage 2: Interview Loop Stage (Hidden initially) -->
+        <div class="d-none" id="mock-interview-container">
+          <div class="row g-4">
+            <!-- Left: Question & Live Speech Transcript -->
+            <div class="col-lg-8">
+              <div class="glass-card p-4 mb-4">
+                <!-- Header with Counter, Source Badge & Category -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="badge badge-glass-purple font-monospace" id="mock-question-counter">Question 1 of 5</span>
+                    <span class="badge badge-glass-cyan" id="mock-question-category">Technical</span>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="badge badge-glass-success" id="mock-question-source-badge">Role Based</span>
+                    <button type="button" class="btn btn-sm btn-outline-warning py-0 px-2" style="font-size:0.75rem;" id="btn-finish-early">
+                      <i class="fa-solid fa-flag-checkered me-1"></i> End Interview Early
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Resume / Role Reference Context Tag -->
+                <div class="mb-3 d-none" id="mock-question-reference-container">
+                  <span class="badge badge-glass-purple small text-wrap text-start" id="mock-question-reference-pill">
+                    <i class="fa-solid fa-link me-1"></i> <span id="mock-question-reference-text">From your resume project</span>
+                  </span>
+                </div>
+
+                <h4 class="text-white fw-bold mb-4" id="mock-question-title">
+                  Loading question...
+                </h4>
+
+                <!-- Speech Visualizer & Recording Dock -->
+                <div class="p-3 mb-3 rounded glass-card d-flex justify-content-between align-items-center" style="background:rgba(17,24,39,0.9);">
+                  <div class="d-flex align-items-center gap-3">
+                    <button type="button" class="btn btn-copilot-primary" id="btn-toggle-mic">
+                      <i class="fa-solid fa-microphone me-2"></i> Start Speaking
+                    </button>
+                    <div class="audio-waves-container d-none" id="audio-waves">
+                      <span class="wave-bar"></span>
+                      <span class="wave-bar"></span>
+                      <span class="wave-bar"></span>
+                      <span class="wave-bar"></span>
+                      <span class="wave-bar"></span>
+                    </div>
+                  </div>
+                  <small class="text-muted" id="mic-status-label">Microphone idle</small>
+                </div>
+
+                <div id="speech-unsupported-hint" class="alert alert-warning py-2 small d-none">
+                  <i class="fa-solid fa-info-circle me-1"></i> Web Speech Recognition not available in this browser. You can type your answers directly in the box below!
+                </div>
+
+                <!-- Answer Input Box -->
+                <div class="mb-3">
+                  <label class="form-label text-light small fw-medium">Your Spoken Answer (Live Transcript & Editable)</label>
+                  <textarea class="form-control form-control-glass font-sans" id="mock-answer-input" rows="6" placeholder="Your speech will convert to text in real-time here, or you can type your answer manually..."></textarea>
+                </div>
+
+                <!-- Live Evaluation Container -->
+                <div id="live-feedback-box" class="d-none mb-3"></div>
+
+                <!-- Bottom Navigation Buttons -->
+                <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 pt-2">
+                  <div class="d-flex gap-2">
+                    <button type="button" class="btn btn-copilot-secondary" id="btn-evaluate-current">
+                      <i class="fa-solid fa-bolt me-1"></i> Instant AI Feedback
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary text-light" id="btn-skip-question">
+                      <i class="fa-solid fa-forward-step me-1"></i> Skip Question
+                    </button>
+                  </div>
+                  <button type="button" class="btn btn-copilot-primary px-4" id="btn-next-question">
+                    Submit Answer & Next <i class="fa-solid fa-arrow-right ms-2"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: AI Evaluation Tips & Metrics Guide -->
+            <div class="col-lg-4">
+              <div class="glass-card p-4 mb-4">
+                <h6 class="text-white fw-semibold mb-3">
+                  <i class="fa-solid fa-brain text-cyan me-2"></i>AI Assessment Criteria
+                </h6>
+                <div class="d-flex flex-column gap-3 small text-muted">
+                  <div class="p-2 rounded bg-dark border border-secondary border-opacity-25">
+                    <strong class="text-white d-block">1. Filler Words Detection</strong>
+                    Tracks expressions like <em>"um"</em>, <em>"uh"</em>, <em>"like"</em>, and <em>"basically"</em>.
+                  </div>
+                  <div class="p-2 rounded bg-dark border border-secondary border-opacity-25">
+                    <strong class="text-white d-block">2. Optimal Speaking Cadence</strong>
+                    Measures pace targeting 110-160 Words Per Minute (WPM).
+                  </div>
+                  <div class="p-2 rounded bg-dark border border-secondary border-opacity-25">
+                    <strong class="text-white d-block">3. Technical Depth & Relevance</strong>
+                    Evaluates domain keywords, architectural trade-offs, and STAR structure.
+                  </div>
+                  <div class="p-2 rounded bg-dark border border-secondary border-opacity-25">
+                    <strong class="text-white d-block">4. Honest Scoring Policy</strong>
+                    Unanswered questions receive no fake score and are excluded from the calculated average.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Comprehensive Final Report Modal -->
+  <div class="modal fade" id="mockFinalReportModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered modal-xl">
+      <div class="modal-content glass-card text-white border-secondary" style="background: rgba(11, 15, 25, 0.98);">
+        <div class="modal-header border-secondary border-opacity-25">
+          <div class="d-flex align-items-center gap-2">
+            <span class="badge" id="report-modal-status-badge">Completed</span>
+            <h5 class="modal-title fw-bold mb-0" id="report-modal-title">AI Performance Evaluation Report</h5>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <!-- Overall Score Hero -->
+          <div class="text-center p-4 rounded mb-4" style="background: linear-gradient(135deg, rgba(37,99,235,0.2) 0%, rgba(124,58,237,0.2) 100%); border: 1px solid rgba(56,189,248,0.2);">
+            <small class="text-muted text-uppercase tracking-wider">Overall Performance Score</small>
+            <div class="display-3 fw-bold gradient-text" id="final-overall-score">--%</div>
+            <div class="small text-info mt-1" id="final-score-basis-notice">Score calculated from answered questions.</div>
+            <div class="d-flex justify-content-center gap-3 mt-3">
+              <span class="badge badge-glass-cyan" id="report-answered-pill">3 / 5 Answered</span>
+              <span class="badge badge-glass-purple" id="report-completion-pill">60% Completion</span>
+            </div>
+          </div>
+
+          <!-- Score Metrics Breakdown -->
+          <div class="row g-3 mb-4 text-center">
+            <div class="col-sm-6 col-md-3">
+              <div class="p-3 rounded glass-card">
+                <small class="text-muted d-block mb-1">Technical Depth</small>
+                <div class="fs-4 fw-bold text-success" id="final-tech-score">--%</div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-3">
+              <div class="p-3 rounded glass-card">
+                <small class="text-muted d-block mb-1">Answer Relevance</small>
+                <div class="fs-4 fw-bold text-cyan" id="final-relevance-score">--%</div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-3">
+              <div class="p-3 rounded glass-card">
+                <small class="text-muted d-block mb-1">Communication</small>
+                <div class="fs-4 fw-bold text-info" id="final-comm-score">--%</div>
+              </div>
+            </div>
+            <div class="col-sm-6 col-md-3">
+              <div class="p-3 rounded glass-card">
+                <small class="text-muted d-block mb-1">AI Confidence Indicator</small>
+                <div class="fs-4 fw-bold text-warning" id="final-conf-score">--%</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question-by-Question Detailed Breakdown -->
+          <h6 class="text-white fw-bold mb-3">
+            <i class="fa-solid fa-list-check text-cyan me-2"></i>Question-by-Question Detailed Breakdown
+          </h6>
+          <div class="d-flex flex-column gap-3 mb-4" id="report-questions-breakdown-list">
+            <!-- Dynamically populated by JS -->
+          </div>
+
+          <!-- AI Actionable Recommendations -->
+          <h6 class="text-white fw-bold mb-3"><i class="fa-solid fa-lightbulb text-warning me-2"></i>Actionable Improvement Suggestions</h6>
+          <ul class="list-unstyled p-3 rounded glass-card" id="final-improvement-tips-list">
+            <!-- Dynamically populated by JS -->
+          </ul>
+        </div>
+        <div class="modal-footer border-secondary border-opacity-25 d-flex justify-content-between">
+          <div>
+            <button type="button" class="btn btn-copilot-secondary" onclick="window.print()">
+              <i class="fa-solid fa-print me-1"></i> Print Report
+            </button>
+            <button type="button" class="btn btn-copilot-primary ms-2 d-none" id="btn-modal-resume-interview">
+              <i class="fa-solid fa-play me-1"></i> Resume Remaining Questions
+            </button>
+          </div>
+          <a href="/pages/candidate-dashboard.html" class="btn btn-copilot-primary">
+            Back to Dashboard
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/mock-interview.js"></script>
+</body>
+</html>

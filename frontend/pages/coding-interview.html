@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coding Assessment IDE – AI Interview Copilot</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/code.css">
+</head>
+<body>
+
+  <!-- Top Navigation / Header -->
+  <header class="d-flex align-items-center justify-content-between px-3" style="height:56px; background:#0b0f19; border-bottom:1px solid var(--border-glass);">
+    <div class="d-flex align-items-center gap-3">
+      <a href="/pages/candidate-dashboard.html" class="btn btn-sm btn-copilot-secondary p-1 px-2">
+        <i class="fa-solid fa-arrow-left"></i>
+      </a>
+      <div class="d-flex align-items-center gap-2">
+        <div class="auth-brand-icon" style="width:28px;height:28px;font-size:0.9rem;">
+          <i class="fa-solid fa-code"></i>
+        </div>
+        <span class="text-white fw-bold small">Coding Sandbox</span>
+      </div>
+
+      <!-- Problem Selector Dropdown -->
+      <select class="form-select form-select-sm form-select-glass ms-2" id="problem-select-dropdown" style="width: 260px; padding: 4px 10px;">
+        <!-- Populated dynamically -->
+      </select>
+    </div>
+
+    <!-- Timer & Controls -->
+    <div class="d-flex align-items-center gap-3">
+      <div class="badge badge-glass-purple font-monospace fs-6 px-3 py-2" id="ide-countdown-timer">
+        45:00
+      </div>
+      <button class="btn btn-sm btn-copilot-secondary" id="btn-run-code">
+        <i class="fa-solid fa-play me-1"></i> Run Code
+      </button>
+      <button class="btn btn-sm btn-copilot-primary" id="btn-submit-code">
+        <i class="fa-solid fa-cloud-arrow-up me-1"></i> Submit Code
+      </button>
+    </div>
+  </header>
+
+  <!-- IDE Dual Panel Wrapper -->
+  <div class="ide-wrapper">
+    <!-- Left Problem Panel -->
+    <section class="problem-panel">
+      <div class="problem-header">
+        <h5 class="text-white fw-bold mb-0" id="problem-title-display">1. Two Sum</h5>
+        <div class="d-flex gap-2">
+          <span class="badge badge-glass-success" id="problem-diff-badge">Easy</span>
+          <span class="badge badge-glass-cyan" id="problem-cat-badge">Arrays</span>
+        </div>
+      </div>
+
+      <div class="problem-content">
+        <p id="problem-description-body">
+          Loading problem description...
+        </p>
+
+        <h6 class="text-white fw-semibold mt-4 mb-2">Examples:</h6>
+        <div id="problem-examples-body">
+          <!-- Populated dynamically -->
+        </div>
+
+        <h6 class="text-white fw-semibold mt-4 mb-2">Constraints:</h6>
+        <ul class="text-muted small">
+          <li><code>2 &lt;= nums.length &lt;= 10<sup>4</sup></code></li>
+          <li><code>-10<sup>9</sup> &lt;= nums[i] &lt;= 10<sup>9</sup></code></li>
+          <li>Only one valid answer exists.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Right Code Editor & Console Panel -->
+    <section class="code-editor-panel">
+      <!-- Editor Toolbar -->
+      <div class="editor-toolbar">
+        <div class="d-flex align-items-center gap-2">
+          <span class="text-muted small fw-medium">Language:</span>
+          <select class="form-select form-select-sm form-select-glass" id="language-select-dropdown" style="width: 140px; padding: 4px 8px;">
+            <option value="javascript">JavaScript (ES6)</option>
+            <option value="python">Python 3</option>
+            <option value="java">Java 17</option>
+          </select>
+        </div>
+        <div class="d-flex align-items-center gap-3">
+          <span class="text-muted" style="font-size:0.75rem;"><i class="fa-solid fa-circle-check text-success me-1"></i> Auto-saved locally</span>
+        </div>
+      </div>
+
+      <!-- Editor Textarea Area -->
+      <div class="editor-area-container">
+        <div class="line-numbers" id="editor-line-numbers">1</div>
+        <textarea class="code-textarea" id="code-editor-textarea" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+      </div>
+
+      <!-- Bottom Test Case Runner Drawer -->
+      <div class="testcases-drawer">
+        <div class="drawer-tabs">
+          <button class="drawer-tab-btn active" data-tab="tab-test-cases">
+            <i class="fa-solid fa-list-check me-1"></i> Test Cases & Results
+          </button>
+          <button class="drawer-tab-btn" data-tab="tab-console-output">
+            <i class="fa-solid fa-terminal me-1"></i> Console Log
+          </button>
+        </div>
+
+        <div class="drawer-body">
+          <!-- Tab 1: Test Cases Output -->
+          <div class="tab-content-pane" id="tab-test-cases">
+            <div id="test-results-drawer-body">
+              <span class="text-muted small">Click <strong>"Run Code"</strong> to execute your solution against test cases.</span>
+            </div>
+          </div>
+
+          <!-- Tab 2: Console Output -->
+          <div class="tab-content-pane d-none" id="tab-console-output">
+            <pre class="text-muted small mb-0" id="raw-console-log">[IDE Ready] Execution sandbox initialized safely.</pre>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/coding-interview.js"></script>
+</body>
+</html>

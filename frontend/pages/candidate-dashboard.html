@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candidate Portal – AI Interview Copilot</title>
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="auth-brand-icon" style="width:36px;height:36px;font-size:1.1rem;">
+          <i class="fa-solid fa-brain"></i>
+        </div>
+        <div class="fw-bold fs-5 text-white">Interview <span class="gradient-text">Copilot</span></div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-title">Overview</div>
+        <a href="/pages/candidate-dashboard.html" class="nav-link-item active">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span>Dashboard</span>
+        </a>
+        <a href="/pages/resume-analyzer.html" class="nav-link-item">
+          <i class="fa-solid fa-file-waveform"></i>
+          <span>AI Resume Scanner</span>
+        </a>
+
+        <div class="nav-section-title">Practice & Assessment</div>
+        <a href="/pages/mock-interview.html" class="nav-link-item">
+          <i class="fa-solid fa-microphone-lines"></i>
+          <span>AI Mock Interview</span>
+        </a>
+        <a href="/pages/coding-interview.html" class="nav-link-item">
+          <i class="fa-solid fa-code"></i>
+          <span>Coding Sandbox</span>
+        </a>
+        <a href="/pages/live-interview.html" class="nav-link-item">
+          <i class="fa-solid fa-video"></i>
+          <span>Live Video Panel</span>
+        </a>
+
+        <div class="nav-section-title">Account</div>
+        <a href="#" class="nav-link-item btn-action-logout text-danger">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i>
+          <span>Sign Out</span>
+        </a>
+      </nav>
+
+      <!-- User Profile Pill in Sidebar Footer -->
+      <div class="p-3 border-top border-secondary border-opacity-25 d-flex align-items-center gap-3">
+        <div class="avatar-circle auth-user-avatar">A</div>
+        <div class="overflow-hidden">
+          <div class="fw-semibold text-white small text-truncate auth-user-name">Candidate</div>
+          <div class="badge badge-glass-cyan" style="font-size:0.68rem;">Candidate</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Topbar -->
+      <header class="topbar">
+        <div class="d-flex align-items-center gap-3">
+          <button class="btn btn-link text-white d-lg-none p-0 fs-4" id="sidebar-toggle-btn">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+          <h4 class="mb-0 text-white fw-bold d-none d-sm-block">Candidate Hub</h4>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+          <!-- Notification Bell Dropdown -->
+          <div class="dropdown">
+            <button class="btn btn-copilot-secondary position-relative p-2" type="button" data-bs-toggle="dropdown" aria-expanded="false" style="border-radius:50%;width:40px;height:40px;">
+              <i class="fa-regular fa-bell"></i>
+              <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none" id="notification-unread-count" style="font-size:0.65rem;">
+                0
+              </span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end notification-menu p-0" id="notification-dropdown-list">
+              <div class="p-3 border-bottom border-secondary border-opacity-25 d-flex justify-content-between align-items-center">
+                <strong class="text-white small">Notifications</strong>
+                <span class="text-muted" style="font-size:0.75rem;">Live Push</span>
+              </div>
+              <div class="p-3 text-center text-muted small">
+                No new notifications. You are all caught up!
+              </div>
+            </div>
+          </div>
+
+          <!-- User Menu -->
+          <div class="user-badge">
+            <div class="avatar-circle auth-user-avatar">A</div>
+            <div class="d-none d-md-block text-start">
+              <div class="fw-semibold text-white small auth-user-name">Candidate</div>
+              <div class="text-muted" style="font-size:0.72rem;">Active Candidate</div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Dashboard Body -->
+      <div class="p-4 p-lg-5">
+        <!-- Welcome Banner -->
+        <div class="glass-card p-4 mb-4 position-relative overflow-hidden">
+          <div class="row align-items-center">
+            <div class="col-lg-8">
+              <span class="badge badge-glass-cyan mb-2" id="dash-resume-status">
+                <i class="fa-solid fa-wand-magic-sparkles me-1"></i> AI Powered Readiness
+              </span>
+              <h2 class="text-white fw-bold mb-2">Welcome Back, <span class="auth-user-name gradient-text">Candidate</span>!</h2>
+              <p class="text-muted mb-3" style="max-width:540px;">
+                Accelerate your interview skills with real-time AI speech feedback, practice live system design questions, and verify your ATS resume keyword match.
+              </p>
+              <div class="d-flex flex-wrap gap-2">
+                <a href="/pages/mock-interview.html" class="btn btn-copilot-primary btn-sm px-3">
+                  <i class="fa-solid fa-play me-1"></i> Start AI Mock Interview
+                </a>
+                <a href="/pages/resume-analyzer.html" class="btn btn-copilot-secondary btn-sm px-3">
+                  <i class="fa-solid fa-cloud-arrow-up me-1"></i> Upload / Scan Resume
+                </a>
+              </div>
+            </div>
+            <div class="col-lg-4 text-center mt-3 mt-lg-0">
+              <div class="d-inline-block p-3 rounded-circle glass-card" style="border: 2px solid rgba(56, 189, 248, 0.4); box-shadow: 0 0 25px rgba(56, 189, 248, 0.2);">
+                <div class="fs-2 fw-bold text-cyan" id="dash-ats-score">N/A</div>
+                <small class="text-muted" style="font-size:0.72rem;">ATS Match</small>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- KPI 4 Cards Grid -->
+        <div class="row g-4 mb-4">
+          <!-- Card 1: Interview Score -->
+          <div class="col-sm-6 col-xl-3">
+            <div class="glass-card kpi-card">
+              <div class="kpi-icon-wrapper kpi-icon-blue">
+                <i class="fa-solid fa-trophy"></i>
+              </div>
+              <div class="kpi-value" id="kpi-interview-score">--</div>
+              <div class="kpi-label">Average Interview Score</div>
+              <div class="kpi-trend trend-up">
+                <i class="fa-solid fa-arrow-trend-up"></i> +8% from last week
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Mock Interviews Completed -->
+          <div class="col-sm-6 col-xl-3">
+            <div class="glass-card kpi-card">
+              <div class="kpi-icon-wrapper kpi-icon-purple">
+                <i class="fa-solid fa-circle-check"></i>
+              </div>
+              <div class="kpi-value" id="kpi-mock-completed">0</div>
+              <div class="kpi-label">Mock Interviews Completed</div>
+              <div class="kpi-trend trend-up">
+                <i class="fa-solid fa-arrow-trend-up"></i> Active streak
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Coding Score -->
+          <div class="col-sm-6 col-xl-3">
+            <div class="glass-card kpi-card">
+              <div class="kpi-icon-wrapper kpi-icon-green">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <div class="kpi-value" id="kpi-coding-score">--</div>
+              <div class="kpi-label">Coding Sandbox Score</div>
+              <div class="kpi-trend trend-up">
+                <i class="fa-solid fa-check"></i> Algorithms & Data Structures
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4: Confidence Score -->
+          <div class="col-sm-6 col-xl-3">
+            <div class="glass-card kpi-card">
+              <div class="kpi-icon-wrapper kpi-icon-amber">
+                <i class="fa-solid fa-chart-line"></i>
+              </div>
+              <div class="kpi-value" id="kpi-confidence-score">--</div>
+              <div class="kpi-label">Fluency & Confidence Score</div>
+              <div class="kpi-trend trend-up">
+                <i class="fa-solid fa-waveform-lines"></i> Low filler words
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Analytics Charts Row (Chart.js) -->
+        <div class="row g-4 mb-4">
+          <!-- Score Trend Line Chart -->
+          <div class="col-lg-7">
+            <div class="glass-card p-4 h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="text-white fw-bold mb-0">Interview Score Growth Trend</h5>
+                <span class="badge badge-glass-cyan">Session History</span>
+              </div>
+              <div style="height: 280px; position: relative;" id="trend-chart-wrapper">
+                <canvas id="interviewScoreTrendChart"></canvas>
+                <div id="trend-empty-state" class="d-none text-center d-flex flex-column justify-content-center align-items-center h-100 text-muted">
+                  <i class="fa-solid fa-chart-line fa-2x mb-2 text-secondary opacity-50"></i>
+                  <p class="small mb-0">No interview performance data available yet.<br>Complete a session to track your growth.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Skill Breakdown Radar Chart -->
+          <div class="col-lg-5">
+            <div class="glass-card p-4 h-100">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="text-white fw-bold mb-0">Competency Radar</h5>
+                <span class="badge badge-glass-purple">AI Assessment</span>
+              </div>
+              <div style="height: 280px; position: relative;" id="radar-chart-wrapper">
+                <canvas id="skillBreakdownChart"></canvas>
+                <div id="radar-empty-state" class="d-none text-center d-flex flex-column justify-content-center align-items-center h-100 text-muted">
+                  <i class="fa-solid fa-bullseye fa-2x mb-2 text-secondary opacity-50"></i>
+                  <p class="small mb-0">No assessment data yet.<br>Complete a mock interview to generate your competency radar.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Interviews Table -->
+        <div class="glass-card p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="text-white fw-bold mb-0">Recent Mock & Live Interviews</h5>
+            <a href="/pages/mock-interview.html" class="btn btn-sm btn-copilot-secondary">
+              <i class="fa-solid fa-plus me-1"></i> New Session
+            </a>
+          </div>
+
+          <div class="table-responsive">
+            <table class="table-glass">
+              <thead>
+                <tr>
+                  <th>Session Title & Role</th>
+                  <th>Status</th>
+                  <th>Overall Score</th>
+                  <th>Date</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="recent-interviews-list">
+                <tr>
+                  <td colspan="5" class="text-center py-4 text-muted">
+                    <i class="fa-solid fa-spinner fa-spin me-2"></i> Loading interview history...
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Interview Detail & Feedback Modal -->
+  <div class="modal fade" id="interviewDetailModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content glass-card border-secondary text-white" style="background: rgba(17, 24, 39, 0.98);">
+        <div class="modal-header border-secondary border-opacity-25">
+          <h5 class="modal-title fw-bold">Interview AI Report</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body" id="interview-report-modal-body">
+          <!-- Populated dynamically by candidate.js -->
+        </div>
+        <div class="modal-footer border-secondary border-opacity-25">
+          <button type="button" class="btn btn-copilot-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/socket-client.js"></script>
+  <script src="/js/candidate.js"></script>
+  <script>
+    // Responsive mobile sidebar toggle
+    document.getElementById('sidebar-toggle-btn')?.addEventListener('click', () => {
+      document.querySelector('.sidebar')?.classList.toggle('show');
+    });
+  </script>
+</body>
+</html>

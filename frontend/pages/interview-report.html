@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Interview Performance Report – AI Interview Copilot</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/dashboard.css">
+  <style>
+    .report-header { background: linear-gradient(135deg, rgba(37,99,235,0.15) 0%, rgba(124,58,237,0.12) 100%); border-bottom: 1px solid var(--border-glass); padding: 2rem 0 1.5rem; }
+    .score-ring { width: 110px; height: 110px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-direction: column; border: 4px solid; }
+    .score-ring.excellent { border-color: #10b981; background: rgba(16,185,129,0.1); }
+    .score-ring.good { border-color: #38bdf8; background: rgba(56,189,248,0.1); }
+    .score-ring.average { border-color: #f59e0b; background: rgba(245,158,11,0.1); }
+    .score-ring.poor { border-color: #ef4444; background: rgba(239,68,68,0.1); }
+    .question-card { border: 1px solid var(--border-glass); border-radius: 12px; overflow: hidden; margin-bottom: 1rem; }
+    .question-card .q-header { background: rgba(255,255,255,0.03); padding: 0.85rem 1.25rem; display: flex; align-items: center; gap: 10px; cursor: pointer; }
+    .question-card .q-body { padding: 1.25rem; border-top: 1px solid var(--border-glass); display: none; }
+    .question-card.open .q-body { display: block; }
+    .score-bar-wrap { background: rgba(255,255,255,0.08); border-radius: 8px; height: 8px; overflow: hidden; }
+    .score-bar { height: 100%; border-radius: 8px; transition: width 0.6s ease; }
+    .ai-label { font-size: 0.72rem; color: #f59e0b; border: 1px solid rgba(245,158,11,0.4); border-radius: 4px; padding: 1px 6px; vertical-align: middle; }
+    .print-btn { position: fixed; bottom: 24px; right: 24px; z-index: 100; }
+    @media print { .print-btn, .navbar, .back-link { display: none !important; } }
+  </style>
+</head>
+<body>
+  <!-- Back Navigation -->
+  <div class="back-link p-3 pb-0">
+    <a href="#" id="link-back-dashboard" class="text-muted small text-decoration-none">
+      <i class="fa-solid fa-arrow-left me-1"></i> Back to Dashboard
+    </a>
+  </div>
+
+  <!-- Report Header -->
+  <div class="report-header">
+    <div class="container-lg">
+      <div class="d-flex align-items-start gap-4 flex-wrap">
+        <div class="auth-brand-icon" style="width:52px;height:52px;font-size:1.5rem;">
+          <i class="fa-solid fa-file-contract"></i>
+        </div>
+        <div class="flex-grow-1">
+          <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+            <h2 class="text-white fw-bold mb-0" id="report-title">Interview Report</h2>
+            <span class="badge badge-glass-purple" id="report-type-badge">Mock Interview</span>
+            <span class="badge" id="report-status-badge">Loading...</span>
+          </div>
+          <div class="d-flex flex-wrap gap-3 text-muted small mt-1" id="report-meta">
+            <span><i class="fa-solid fa-calendar me-1"></i><span id="meta-date">—</span></span>
+            <span><i class="fa-solid fa-briefcase me-1"></i><span id="meta-role">—</span></span>
+            <span><i class="fa-solid fa-layer-group me-1"></i><span id="meta-difficulty">—</span></span>
+            <span><i class="fa-solid fa-user-graduate me-1"></i><span id="meta-experience">—</span></span>
+          </div>
+        </div>
+
+        <!-- Overall Score Ring -->
+        <div class="text-center ms-auto">
+          <div class="score-ring good mx-auto mb-1" id="overall-score-ring">
+            <div class="text-white fw-bold" style="font-size:1.6rem;" id="overall-score-pct">—</div>
+            <div class="text-muted" style="font-size:0.65rem;">Overall</div>
+          </div>
+          <div class="text-muted" style="font-size:0.72rem;" id="score-basis">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="container-lg py-4">
+    <div id="report-loading" class="text-center py-5">
+      <div class="spinner-border text-primary mb-3" role="status"></div>
+      <p class="text-muted">Loading interview report...</p>
+    </div>
+
+    <div id="report-content" class="d-none">
+      <div class="row g-4">
+
+        <!-- Left Column -->
+        <div class="col-lg-8">
+
+          <!-- AI Score Summary -->
+          <div class="glass-card p-4 mb-4">
+            <h5 class="text-white mb-3">
+              <i class="fa-solid fa-chart-bar text-cyan me-2"></i>Performance Scores
+              <span class="ai-label ms-2">AI Estimate</span>
+            </h5>
+            <p class="text-muted small mb-3">Scores are calculated by our deterministic evaluation engine based on keyword matching, answer completeness, and response quality. They are estimates — not definitive assessments.</p>
+            <div class="row g-3" id="score-breakdown">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Questions & Answers -->
+          <div class="glass-card p-4 mb-4">
+            <h5 class="text-white mb-3">
+              <i class="fa-solid fa-list-check text-purple me-2"></i>Questions & Answers
+              <span class="badge badge-glass-cyan ms-2 small" id="qa-count-badge">0 answered</span>
+            </h5>
+            <div id="questions-list">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Right Column -->
+        <div class="col-lg-4">
+
+          <!-- Participant Info -->
+          <div class="glass-card p-4 mb-4">
+            <h6 class="text-white mb-3"><i class="fa-solid fa-users text-cyan me-2"></i>Participants</h6>
+            <div id="participants-info">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Coding Results -->
+          <div class="glass-card p-4 mb-4" id="coding-section">
+            <h6 class="text-white mb-3"><i class="fa-solid fa-code text-purple me-2"></i>Coding Assessment</h6>
+            <div id="coding-results">
+              <p class="text-muted small">No coding assessment linked to this session.</p>
+            </div>
+          </div>
+
+          <!-- Resume -->
+          <div class="glass-card p-4 mb-4" id="resume-section">
+            <h6 class="text-white mb-3"><i class="fa-solid fa-file-pdf text-cyan me-2"></i>Resume</h6>
+            <div id="resume-info">
+              <p class="text-muted small">No resume linked.</p>
+            </div>
+          </div>
+
+          <!-- Improvement Suggestions -->
+          <div class="glass-card p-4 mb-4">
+            <h6 class="text-white mb-3"><i class="fa-solid fa-lightbulb text-warning me-2"></i>Suggested Improvements</h6>
+            <ul class="list-unstyled mb-0" id="suggestions-list">
+              <li class="text-muted small">Loading...</li>
+            </ul>
+          </div>
+
+          <!-- Disclaimer -->
+          <div class="glass-card p-3 mb-4" style="border-color: rgba(245,158,11,0.3);">
+            <small class="text-muted">
+              <i class="fa-solid fa-triangle-exclamation text-warning me-1"></i>
+              <strong class="text-warning">AI Disclaimer:</strong> All scores are AI estimates generated by a rule-based engine. 
+              They should not be used as the sole basis for hiring decisions. Human review is required. 
+              AI scores do not evaluate personality, honesty, or personal characteristics.
+            </small>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div id="report-error" class="d-none">
+      <div class="text-center py-5">
+        <i class="fa-solid fa-triangle-exclamation text-warning fa-3x mb-3"></i>
+        <h4 class="text-white">Report Not Found</h4>
+        <p class="text-muted" id="error-msg">Interview report could not be loaded.</p>
+        <a href="#" id="link-error-dashboard" class="btn btn-copilot-primary mt-2">Go to Dashboard</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Print Button -->
+  <button class="btn btn-copilot-primary print-btn" onclick="window.print()" title="Print or Save as PDF">
+    <i class="fa-solid fa-print me-2"></i>Print / Export PDF
+  </button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      const currentUser = Auth.getUser();
+      if (!currentUser) {
+        window.location.href = `/pages/login.html?redirect=${encodeURIComponent(window.location.href)}`;
+        return;
+      }
+
+      // Setup dashboard link
+      document.getElementById('link-back-dashboard').addEventListener('click', (e) => {
+        e.preventDefault();
+        Auth.redirectToRoleDashboard(currentUser.role);
+      });
+      document.getElementById('link-error-dashboard')?.addEventListener('click', (e) => {
+        e.preventDefault();
+        Auth.redirectToRoleDashboard(currentUser.role);
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      const interviewId = params.get('id');
+      if (!interviewId) {
+        showError('No interview ID specified. Please open this report from your dashboard.');
+        return;
+      }
+
+      try {
+        let data = null;
+        try {
+          const reportRes = await API.get(`/interview/${interviewId}/report`);
+          if (reportRes.success && reportRes.report) {
+            data = reportRes.report;
+            data.isStructuredReport = true;
+          }
+        } catch (e) {
+          // fallback to getInterviewById
+        }
+
+        if (!data) {
+          const res = await API.get(`/interview/${interviewId}`);
+          if (!res.success || !res.interview) {
+            showError('Interview report not found or access denied.');
+            return;
+          }
+          data = res.interview;
+        }
+
+        renderReport(data, currentUser);
+      } catch (err) {
+        showError(err.message || 'Failed to load report. You may not have permission to view this session.');
+      }
+    });
+
+    function showError(msg) {
+      document.getElementById('report-loading').classList.add('d-none');
+      document.getElementById('report-error').classList.remove('d-none');
+      const msgEl = document.getElementById('error-msg');
+      if (msgEl) msgEl.textContent = msg;
+    }
+
+    function renderReport(interview, currentUser) {
+      document.getElementById('report-loading').classList.add('d-none');
+      document.getElementById('report-content').classList.remove('d-none');
+
+      // Header
+      document.getElementById('report-title').textContent = interview.title || 'Interview Report';
+
+      const typeBadge = document.getElementById('report-type-badge');
+      typeBadge.textContent = interview.type === 'mock' ? 'Mock Interview' : 'Live Interview';
+      typeBadge.className = interview.type === 'mock' ? 'badge badge-glass-purple' : 'badge badge-glass-cyan';
+
+      const statusBadge = document.getElementById('report-status-badge');
+      const statusMap = {
+        completed: ['Completed', 'badge badge-glass-success'],
+        in_progress: ['In Progress', 'badge badge-glass-warning'],
+        scheduled: ['Scheduled', 'badge badge-glass-cyan'],
+        ongoing: ['Ongoing', 'badge bg-primary'],
+        cancelled: ['Cancelled', 'badge bg-secondary'],
+      };
+      const [statusLabel, statusClass] = statusMap[interview.status] || ['Unknown', 'badge bg-secondary'];
+      statusBadge.textContent = statusLabel;
+      statusBadge.className = statusClass;
+
+      document.getElementById('meta-date').textContent = new Date(interview.createdAt).toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('meta-role').textContent = interview.targetRole || interview.roleCategory || '—';
+      document.getElementById('meta-difficulty').textContent = interview.difficulty || '—';
+      document.getElementById('meta-experience').textContent = interview.experienceLevel || '—';
+
+      // Overall Score Ring
+      const score = interview.aiScore?.overall || 0;
+      const scoreEl = document.getElementById('overall-score-pct');
+      const ringEl = document.getElementById('overall-score-ring');
+      scoreEl.textContent = `${score}%`;
+      if (score >= 75) ringEl.className = 'score-ring excellent mx-auto mb-1';
+      else if (score >= 55) ringEl.className = 'score-ring good mx-auto mb-1';
+      else if (score >= 35) ringEl.className = 'score-ring average mx-auto mb-1';
+      else ringEl.className = 'score-ring poor mx-auto mb-1';
+
+      const basis = interview.aiScore?.scoreBasisCount || 0;
+      document.getElementById('score-basis').textContent = basis > 0 ? `Based on ${basis} answer${basis > 1 ? 's' : ''}` : 'No answers evaluated';
+
+      // Score Breakdown
+      const scores = interview.aiScore || {};
+      const scoreItems = [
+        { label: 'Technical', key: 'technical', icon: 'fa-code', color: '#38bdf8' },
+        { label: 'Communication', key: 'communication', icon: 'fa-comments', color: '#10b981' },
+        { label: 'Relevance', key: 'relevance', icon: 'fa-bullseye', color: '#8b5cf6' },
+        { label: 'Problem Solving', key: 'problemSolving', icon: 'fa-puzzle-piece', color: '#f59e0b' },
+        { label: 'Confidence', key: 'confidence', icon: 'fa-star', color: '#d946ef' },
+      ];
+      const breakdownEl = document.getElementById('score-breakdown');
+      breakdownEl.innerHTML = scoreItems.map(item => {
+        const val = scores[item.key] || 0;
+        return `
+          <div class="col-sm-6">
+            <div class="d-flex align-items-center justify-content-between mb-1">
+              <span class="text-muted small"><i class="fa-solid ${item.icon} me-1" style="color:${item.color}"></i>${item.label}</span>
+              <span class="text-white small fw-semibold">${val}%</span>
+            </div>
+            <div class="score-bar-wrap">
+              <div class="score-bar" style="width:${val}%;background:${item.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Questions & Answers
+      const questions = interview.questions || [];
+      const answered = questions.filter(q => q.answered).length;
+      document.getElementById('qa-count-badge').textContent = `${answered}/${questions.length} answered`;
+
+      const qList = document.getElementById('questions-list');
+      if (questions.length === 0) {
+        qList.innerHTML = '<p class="text-muted small">No questions recorded for this session.</p>';
+      } else {
+        qList.innerHTML = questions.map((q, idx) => {
+          const isAnswered = q.answered;
+          const scoreVal = q.score;
+          const scoreColor = scoreVal >= 75 ? '#10b981' : scoreVal >= 50 ? '#38bdf8' : scoreVal >= 30 ? '#f59e0b' : '#ef4444';
+          const typeBadgeColor = q.type === 'technical' ? 'badge-glass-cyan' : q.type === 'coding' ? 'badge-glass-purple' : 'badge-glass-success';
+
+          return `
+            <div class="question-card" id="qcard-${idx}">
+              <div class="q-header" onclick="toggleQuestion(${idx})">
+                <span class="badge ${typeBadgeColor}" style="font-size:0.68rem;">${q.type || 'General'}</span>
+                <span class="badge badge-glass-${q.difficulty === 'Hard' ? 'danger' : q.difficulty === 'Medium' ? 'warning' : 'success'}" style="font-size:0.65rem;">${q.difficulty || 'Medium'}</span>
+                <span class="text-white small flex-grow-1" style="font-size:0.88rem;">${q.questionText || q.question || 'Question ' + (idx + 1)}</span>
+                ${isAnswered && scoreVal !== null ? `<span class="badge" style="background:${scoreColor}22;color:${scoreColor};border:1px solid ${scoreColor}44;font-size:0.72rem;">${scoreVal}%</span>` : '<span class="badge bg-secondary" style="font-size:0.72rem;">Skipped</span>'}
+                <i class="fa-solid fa-chevron-down text-muted small ms-1"></i>
+              </div>
+              ${isAnswered ? `
+              <div class="q-body">
+                ${q.candidateAnswer ? `
+                  <div class="mb-3">
+                    <div class="text-muted small mb-1"><i class="fa-solid fa-user me-1"></i>Your Answer</div>
+                    <div class="glass-card p-3" style="font-size:0.88rem;line-height:1.6;">${escapeHtml(q.candidateAnswer)}</div>
+                  </div>` : ''}
+                ${q.feedback ? `
+                  <div class="mb-3">
+                    <div class="text-muted small mb-1"><i class="fa-solid fa-comment-dots text-cyan me-1"></i>AI Feedback <span class="ai-label">AI Estimate</span></div>
+                    <p class="text-white small">${escapeHtml(q.feedback)}</p>
+                  </div>` : ''}
+                <div class="row g-2">
+                  ${q.strengths && q.strengths.length > 0 ? `
+                    <div class="col-sm-6">
+                      <div class="text-muted small mb-1"><i class="fa-solid fa-thumbs-up text-success me-1"></i>Strengths</div>
+                      <ul class="list-unstyled mb-0">${q.strengths.map(s => `<li class="text-white small">• ${escapeHtml(s)}</li>`).join('')}</ul>
+                    </div>` : ''}
+                  ${q.weaknesses && q.weaknesses.length > 0 ? `
+                    <div class="col-sm-6">
+                      <div class="text-muted small mb-1"><i class="fa-solid fa-thumbs-down text-danger me-1"></i>Areas to Improve</div>
+                      <ul class="list-unstyled mb-0">${q.weaknesses.map(w => `<li class="text-white small">• ${escapeHtml(w)}</li>`).join('')}</ul>
+                    </div>` : ''}
+                  ${q.improvementSuggestions && q.improvementSuggestions.length > 0 ? `
+                    <div class="col-12 mt-1">
+                      <div class="text-muted small mb-1"><i class="fa-solid fa-lightbulb text-warning me-1"></i>Suggestions</div>
+                      <ul class="list-unstyled mb-0">${q.improvementSuggestions.slice(0, 2).map(s => `<li class="text-white small">• ${escapeHtml(s)}</li>`).join('')}</ul>
+                    </div>` : ''}
+                </div>
+              </div>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Participants
+      const partEl = document.getElementById('participants-info');
+      let partHtml = '';
+      if (interview.candidate) {
+        partHtml += `<div class="d-flex align-items-center gap-2 mb-2">
+          <div class="auth-brand-icon" style="width:32px;height:32px;font-size:0.85rem;">${(interview.candidate.name || 'C').charAt(0)}</div>
+          <div>
+            <div class="text-white small fw-semibold">${escapeHtml(interview.candidate.name || 'Candidate')}</div>
+            <div class="text-muted" style="font-size:0.72rem;"><span class="badge badge-glass-cyan">Candidate</span></div>
+          </div>
+        </div>`;
+      }
+      if (interview.recruiter) {
+        partHtml += `<div class="d-flex align-items-center gap-2 mb-2">
+          <div class="auth-brand-icon" style="width:32px;height:32px;font-size:0.85rem;background:linear-gradient(135deg,#7c3aed,#d946ef);">${(interview.recruiter.name || 'R').charAt(0)}</div>
+          <div>
+            <div class="text-white small fw-semibold">${escapeHtml(interview.recruiter.name || 'Recruiter')}</div>
+            <div class="text-muted" style="font-size:0.72rem;"><span class="badge badge-glass-purple">Recruiter</span></div>
+          </div>
+        </div>`;
+      }
+      if (interview.hr) {
+        partHtml += `<div class="d-flex align-items-center gap-2 mb-2">
+          <div class="auth-brand-icon" style="width:32px;height:32px;font-size:0.85rem;background:linear-gradient(135deg,#059669,#10b981);">${(interview.hr.name || 'H').charAt(0)}</div>
+          <div>
+            <div class="text-white small fw-semibold">${escapeHtml(interview.hr.name || 'HR Manager')}</div>
+            <div class="text-muted" style="font-size:0.72rem;"><span class="badge badge-glass-success">HR</span></div>
+          </div>
+        </div>`;
+      }
+      if (!partHtml) partHtml = '<p class="text-muted small">No participant details available.</p>';
+      partEl.innerHTML = partHtml;
+
+      // Resume
+      if (interview.resume) {
+        document.getElementById('resume-info').innerHTML = `
+          <div class="d-flex align-items-center gap-2">
+            <i class="fa-solid fa-file-pdf text-danger fa-lg"></i>
+            <div>
+              <div class="text-white small fw-semibold">${escapeHtml(interview.resume.originalName || 'Resume')}</div>
+              ${interview.resume.fileUrl ? `<a href="${interview.resume.fileUrl}" target="_blank" class="text-cyan small">View File</a>` : ''}
+            </div>
+          </div>`;
+      }
+
+      // Coding Assessment
+      const codingContainer = document.getElementById('coding-results');
+      if (interview.codingAssessment && interview.codingAssessment.totalSubmissions > 0) {
+        const ca = interview.codingAssessment;
+        codingContainer.innerHTML = `
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <span class="text-muted small">Success Rate:</span>
+            <span class="badge ${ca.passedSubmissions === ca.totalSubmissions ? 'badge-glass-success' : 'badge-glass-warning'}">
+              ${ca.passedSubmissions}/${ca.totalSubmissions} Passed
+            </span>
+          </div>
+          <div class="d-flex flex-column gap-2 mt-2">
+            ${ca.submissions.map(sub => `
+              <div class="p-2 rounded bg-dark border border-secondary border-opacity-25 d-flex justify-content-between align-items-center" style="font-size:0.8rem;">
+                <div>
+                  <div class="text-white fw-medium">${escapeHtml(sub.problemTitle)}</div>
+                  <span class="badge badge-glass-purple font-monospace" style="font-size:0.65rem;">${sub.language}</span>
+                  <span class="text-muted ms-1" style="font-size:0.7rem;">${sub.testCasesPassed}/${sub.totalTestCases} tests</span>
+                </div>
+                <span class="badge ${sub.status === 'passed' ? 'badge-glass-success' : 'badge-glass-danger'}">${sub.score}%</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      // Suggestions & Learning Resources
+      const suggestList = document.getElementById('suggestions-list');
+      const allSuggestions = [];
+      if (interview.areasForImprovement && interview.areasForImprovement.length > 0) {
+        interview.areasForImprovement.forEach(area => allSuggestions.push(`Strengthen competency in: ${area}`));
+      }
+      (interview.questions || []).forEach(q => {
+        if (q.improvementSuggestions) allSuggestions.push(...q.improvementSuggestions);
+      });
+      const uniqueSuggestions = [...new Set(allSuggestions)].slice(0, 5);
+      if (uniqueSuggestions.length > 0) {
+        let html = uniqueSuggestions.map(s => `
+          <li class="d-flex align-items-start gap-2 mb-2">
+            <i class="fa-solid fa-arrow-right text-cyan mt-1 small" style="flex-shrink:0;"></i>
+            <span class="text-muted small">${escapeHtml(s)}</span>
+          </li>`).join('');
+
+        if (interview.learningResources && interview.learningResources.length > 0) {
+          html += `<div class="mt-3 pt-2 border-top border-secondary border-opacity-25">
+            <div class="text-white small fw-semibold mb-2"><i class="fa-solid fa-book-bookmark text-cyan me-1"></i>Curated Learning Resources</div>
+            ${interview.learningResources.map(res => `
+              <div class="mb-1"><a href="${res.url}" target="_blank" class="text-cyan small text-decoration-none"><i class="fa-solid fa-arrow-up-right-from-square me-1 font-xs"></i>${escapeHtml(res.topic)}</a></div>
+            `).join('')}
+          </div>`;
+        }
+        suggestList.innerHTML = html;
+      } else {
+        suggestList.innerHTML = '<li class="text-muted small">Complete more questions to receive personalized suggestions.</li>';
+      }
+    }
+
+    function toggleQuestion(idx) {
+      const card = document.getElementById('qcard-' + idx);
+      if (card) card.classList.toggle('open');
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
+
